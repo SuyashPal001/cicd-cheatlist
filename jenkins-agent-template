@@ -1,0 +1,53 @@
+# ============================================
+# Section 1: Base Image
+# ============================================
+FROM <official-tool-image>:<version>
+
+# ============================================
+# Section 2: Labels (Metadata)
+# ============================================
+LABEL maintainer="<email>"
+LABEL purpose="<what this image is for>"
+
+# ============================================
+# Section 3: Environment Variables
+# ============================================
+ENV TOOL1_VERSION=<version>
+ENV TOOL2_VERSION=<version>
+
+# ============================================
+# Section 4: Switch to Root (for installs)
+# ============================================
+USER root
+
+# ============================================
+# Section 5: OS-Level Packages
+# ============================================
+RUN apt-get update && apt-get install -y \
+    package1 \
+    package2 \
+    && rm -rf /var/lib/apt/lists/*
+
+# ============================================
+# Section 6: Tool Installations (one per block)
+# ============================================
+# Tool 1
+RUN <install commands>
+
+# Tool 2
+RUN <install commands>
+
+# ============================================
+# Section 7: Verification
+# ============================================
+RUN tool1 --version && tool2 --version
+
+# ============================================
+# Section 8: Switch Back to Non-Root User
+# ============================================
+USER <default-user>
+
+# ============================================
+# Section 9: Entrypoint (if needed)
+# ============================================
+ENTRYPOINT ["<command>"]
